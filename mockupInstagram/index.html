@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévia · @laisaguiar.rubens</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1b1b1b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#f5f5f5;-webkit-font-smoothing:antialiased}
+.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 12px;gap:14px}
+.note{font-size:12px;color:#9a9a9a;letter-spacing:.02em;text-align:center}
+.phone{width:390px;max-width:100%;height:844px;max-height:calc(100vh - 80px);background:#000;border-radius:46px;border:10px solid #0b0b0b;box-shadow:0 0 0 1px #333,0 30px 80px rgba(0,0,0,.6);overflow:hidden;position:relative}
+@media (max-width:430px){.wrap{padding:0}.phone{border:0;border-radius:0;height:100vh;max-height:none;width:100%}.note{display:none}}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;background:#000}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;background:#000;transition:transform .28s ease}
+#post{transform:translateX(100%)}
+.show-post #post{transform:none}
+.show-post #profile{transform:translateX(-25%)}
+.status{height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 28px 0 34px;font-weight:600;font-size:15px}
+.status .ic{display:flex;gap:6px;align-items:center}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.top{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;flex:none}
+.top .u{font-weight:700;font-size:17px;display:flex;align-items:center;gap:6px}
+.top svg{width:24px;height:24px}
+.head{display:flex;align-items:center;gap:22px;padding:6px 16px 0}
+.av{width:86px;height:86px;border-radius:50%;object-fit:cover;flex:none}
+.stats{flex:1;display:flex;justify-content:space-around;text-align:center}
+.stats b{display:block;font-size:16px;font-weight:700}
+.stats span{font-size:13px;color:#f5f5f5}
+.bio{padding:10px 16px 0;font-size:14px;line-height:1.35}
+.bio .n{font-weight:600}
+.bio a{color:#e0f1ff;text-decoration:none}
+.btns{display:flex;gap:6px;padding:12px 16px 0}
+.btn{flex:1;height:32px;border-radius:8px;background:#262626;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.btn.p{background:#0095f6}
+.btn.s{flex:none;width:34px}
+.hl{display:flex;gap:16px;padding:16px 16px 4px}
+.hl div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;width:64px}
+.hl i{display:block;width:64px;height:64px;border-radius:50%;border:1px solid #363636;padding:3px;background-clip:content-box}
+.tabs{display:flex;margin-top:12px;border-bottom:1px solid #262626}
+.tabs div{flex:1;height:44px;display:flex;align-items:center;justify-content:center;color:#8e8e8e}
+.tabs div.on{color:#f5f5f5;border-bottom:1px solid #f5f5f5;margin-bottom:-1px}
+.tabs svg{width:24px;height:24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid .t{position:relative;aspect-ratio:3/4;overflow:hidden;background:#111;cursor:default}
+.grid .t img{width:100%;height:100%;object-fit:cover;display:block}
+.grid .t.new{cursor:pointer}
+.grid .t.new svg{position:absolute;top:7px;right:7px;width:18px;height:18px;filter:drop-shadow(0 0 2px rgba(0,0,0,.5))}
+.nav{height:50px;flex:none;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #1f1f1f;background:#000;padding-bottom:4px}
+.nav svg{width:25px;height:25px}
+.nav img{width:26px;height:26px;border-radius:50%;border:1.5px solid #f5f5f5}
+/* post */
+.ph{height:44px;display:flex;align-items:center;gap:10px;padding:0 12px;flex:none}
+.ph .back{cursor:pointer;display:flex}
+.ph .ttl{flex:1;text-align:center;font-weight:700;font-size:16px;margin-right:34px}
+.ph .ttl small{display:block;font-weight:400;font-size:12px;color:#a8a8a8}
+.pu{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.pu img{width:32px;height:32px;border-radius:50%}
+.pu .l{flex:1;line-height:1.2}
+.pu .l small{display:block;font-weight:400;font-size:12px}
+.car{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:#111}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;user-select:none;-webkit-user-drag:none}
+.cnt{position:absolute;top:12px;right:12px;background:rgba(18,18,18,.75);border-radius:12px;padding:4px 9px;font-size:12px;font-weight:600}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.8);color:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;font-weight:700}
+.arr.l{left:10px}.arr.r{right:10px}
+.arr.hide{display:none}
+.act{display:flex;align-items:center;padding:10px 12px 6px;gap:16px}
+.act svg{width:25px;height:25px}
+.act .dots{flex:1;display:flex;justify-content:center;gap:4px;margin-right:72px}
+.act .dots i{width:6px;height:6px;border-radius:50%;background:#555}
+.act .dots i.on{background:#0095f6}
+.cap{padding:2px 12px 0;font-size:14px;line-height:1.4}
+.cap b{font-weight:600}
+.cap a{color:#e0f1ff;text-decoration:none}
+.cap p{margin-bottom:6px}
+.date{padding:6px 12px 24px;font-size:12px;color:#a8a8a8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="note">Prévia · post de sábado, 05/12, às 19h30 · toque no post novo para abrir</div>
+<div class="phone" id="phone"><div class="screen">
+
+<section class="view" id="profile">
+  <div class="status"><span>19:30</span><span class="ic">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 2.2c2.3 0 4.4.9 5.9 2.4l1.2-1.2C13.3 1.6 10.8.5 8 .5S2.7 1.6.9 3.4l1.2 1.2C3.6 3.1 5.7 2.2 8 2.2zm0 3.4c1.4 0 2.6.5 3.5 1.4l1.2-1.2C11.5 4.6 9.8 3.9 8 3.9S4.5 4.6 3.3 5.8L4.5 7c.9-.9 2.1-1.4 3.5-1.4zM8 9a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#fff"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg></span></div>
+  <div class="scroll">
+    <div class="top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      <span class="u">laisaguiar.rubens</span>
+      <svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+    </div>
+    <div class="head">
+      <img class="av" src="img/avatar.jpg" alt="">
+      <div class="stats"><div><b>1.073</b><span>posts</span></div><div><b>57,6 mil</b><span>seguidores</span></div><div><b>407</b><span>seguindo</span></div></div>
+    </div>
+    <div class="bio"><div class="n">Lais Aguiar</div>Arquiteta, festas e flores !<br><a>@rubensdecoracoes</a><br>+55113815.3888</div>
+    <div class="btns"><div class="btn p">Seguir</div><div class="btn">Mensagem</div><div class="btn s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.9 3.1-6 7-6s7 2.1 7 6M19 8v6M16 11h6"/></svg></div></div>
+    <div class="hl">
+      <div><i style="background:#D9AE8E"></i>Casais</div>
+      <div><i style="background:#4A6650"></i>Festas</div>
+      <div><i style="background:#D9AE8E"></i>Bouquets</div>
+      <div><i style="background:#4A6650"></i>Lais + Pri</div>
+    </div>
+    <div class="tabs">
+      <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v5l4.5-2.5z" fill="currentColor"/></svg></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/></svg></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c1-2.5 3-4 5.5-4s4.5 1.5 5.5 4"/></svg></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="nav">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l9 7.5V21h-6.5v-6h-5v6H3V10.5z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v5l4.5-2.5z" fill="#fff"/></svg>
+    <img src="img/avatar.jpg" alt="">
+  </div>
+</section>
+
+<section class="view" id="post">
+  <div class="status"><span>19:30</span><span class="ic">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#fff"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg></span></div>
+  <div class="ph"><span class="back" id="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><div class="ttl"><small>LAISAGUIAR.RUBENS</small>Publicações</div></div>
+  <div class="scroll">
+    <div class="pu"><img src="img/avatar.jpg" alt=""><div class="l">laisaguiar.rubens<small>Fundação Oscar Americano</small></div><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+    <div class="car">
+      <div class="track" id="track"></div>
+      <div class="cnt" id="cnt">1/7</div>
+      <div class="arr l hide" id="pv">‹</div><div class="arr r" id="nx">›</div>
+    </div>
+    <div class="act">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0112 7.2a4.4 4.4 0 018 2.7c0 5.7-8 10.6-8 10.6z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M20.7 16.5A9 9 0 1117.5 4a9 9 0 013.2 12.5L22 22z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M22 3L9.2 10.1M22 3l-7 18-4.8-10.9L2 6.5z"/></svg>
+      <div class="dots" id="dots"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-5.5L5 21V3h14z"/></svg>
+    </div>
+    <div class="cap">
+      <p><b>laisaguiar.rubens</b> Maya e Tara ❤️<br>Uma iraniana, uma brasileira e amigos do mundo todo. Para recebê-los, pensamos uma festa cheia de brasilidades, num grande jardim tropical!</p>
+      <p><a>@mayaioschpe</a> <a>@letsgetrowdi</a></p>
+      <p><a>@rubensdecoracoes</a> <a>@boutiquede3</a> <a>@fundacaooscaramericano</a> <a>@lepicerie</a> <a>@brothersbarsp</a> <a>@ambientelighting</a> <a>@vintageandcool_</a> <a>@stickpaper</a> <a>@rodrigosackfotografia</a> <a>@mdr.filmss</a> <a>@thiagogusman</a> <a>@cemporcentoeventos</a> <a>@santafesta</a> <a>@thalitatavarespontocom</a></p>
+    </div>
+    <div class="date">5 de dezembro</div>
+  </div>
+</section>
+
+</div></div>
+</div>
+<script>
+const grid=document.getElementById('grid');
+const old=[...Array(15)].map((_,i)=>'img/g'+String(i+1).padStart(2,'0')+'.jpg');
+const order=[old[0],'NEW',...old.slice(1)];
+const multi='<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 3h11a3 3 0 013 3v11h-2V6a1 1 0 00-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2.5"/></svg>';
+order.forEach(s=>{const d=document.createElement('div');d.className='t';
+ if(s==='NEW'){d.classList.add('new');d.innerHTML='<img src="img/mt_cover.jpg" alt="Post novo">'+multi;d.onclick=()=>document.getElementById('phone').classList.add('show-post');}
+ else d.innerHTML='<img src="'+s+'" alt="">';grid.appendChild(d);});
+document.getElementById('back').onclick=()=>document.getElementById('phone').classList.remove('show-post');
+const track=document.getElementById('track'),dots=document.getElementById('dots'),cnt=document.getElementById('cnt');
+const N=7;for(let i=1;i<=N;i++){const im=document.createElement('img');im.src='img/mt'+i+'.jpg';im.alt='Foto '+i;im.draggable=false;track.appendChild(im);const d=document.createElement('i');dots.appendChild(d);}
+const pv=document.getElementById('pv'),nx=document.getElementById('nx');
+function cur(){return Math.round(track.scrollLeft/track.clientWidth)}
+function upd(){const c=cur();cnt.textContent=(c+1)+'/'+N;[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===c));pv.classList.toggle('hide',c===0);nx.classList.toggle('hide',c===N-1);}
+track.addEventListener('scroll',()=>requestAnimationFrame(upd));
+function go(i){track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})}
+pv.onclick=()=>go(Math.max(0,cur()-1));nx.onclick=()=>go(Math.min(N-1,cur()+1));
+let sx=null,sl=0;track.addEventListener('mousedown',e=>{sx=e.clientX;sl=track.scrollLeft;track.style.scrollSnapType='none'});
+window.addEventListener('mousemove',e=>{if(sx!==null)track.scrollLeft=sl-(e.clientX-sx)});
+window.addEventListener('mouseup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;track.style.scrollSnapType='';const c=Math.round(sl/track.clientWidth);go(Math.max(0,Math.min(N-1,c+(dx<-40?1:dx>40?-1:0))))});
+upd();
+</script>
+</body>
+</html>
