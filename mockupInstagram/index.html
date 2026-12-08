@@ -20,7 +20,9 @@ html,body{background:#1b1b1b;font-family:-apple-system,BlinkMacSystemFont,"Segoe
 .show-post #profile{transform:translateX(-25%)}
 .status{height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 28px 0 34px;font-weight:600;font-size:15px}
 .status .ic{display:flex;gap:6px;align-items:center}
-.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;cursor:grab}
+.scroll:active{cursor:grabbing}
+.grid img,.media img{-webkit-user-drag:none;user-select:none}
 .scroll::-webkit-scrollbar{display:none}
 .top{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;flex:none}
 .top .u{font-weight:700;font-size:17px;display:flex;align-items:center;gap:6px}
@@ -227,9 +229,7 @@ function setupCar(a,N){const track=a.querySelector('.track'),cnt=a.querySelector
  const go=i=>track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});
  track.addEventListener('scroll',()=>requestAnimationFrame(upd));
  pv.onclick=()=>go(Math.max(0,cur()-1));nx.onclick=()=>go(Math.min(N-1,cur()+1));
- let sx=null,sl=0;track.addEventListener('mousedown',e=>{sx=e.clientX;sl=track.scrollLeft;track.style.scrollSnapType='none';e.preventDefault()});
- window.addEventListener('mousemove',e=>{if(sx!==null)track.scrollLeft=sl-(e.clientX-sx)});
- window.addEventListener('mouseup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;track.style.scrollSnapType='';const c=Math.round(sl/track.clientWidth);go(Math.max(0,Math.min(N-1,c+(dx<-40?1:dx>40?-1:0))))});}
+ track._go=go;track._cur=cur;}
 
 function setupVid(a){const m=a.querySelector('.media'),v=m.querySelector('video'),snd=m.querySelector('.snd');vids.push(v);
  v.muted=false;io.observe(v);
@@ -239,6 +239,30 @@ function setupVid(a){const m=a.querySelector('.media'),v=m.querySelector('video'
 
 function openPost(k){phone.classList.add('show-post');requestAnimationFrame(()=>{const el=document.getElementById('p-'+k);feed.scrollTop=el.offsetTop-feed.offsetTop;});}
 document.getElementById('back').onclick=()=>{vids.forEach(v=>v.pause());phone.classList.remove('show-post');};
+
+// arrastar com o mouse, como o dedo no celular: vertical rola a tela, horizontal passa o carrossel
+(function(){
+ let st=null;
+ document.querySelectorAll('.scroll').forEach(sc=>sc.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('.snd,.arr,.back'))return;
+  const tr=e.target.closest('.track');
+  st={sc,tr,x:e.clientX,y:e.clientY,top:sc.scrollTop,left:tr?tr.scrollLeft:0,axis:null,moved:false,ly:e.clientY,lt:performance.now(),v:0};
+ }));
+ window.addEventListener('pointermove',e=>{if(!st)return;
+  const dx=e.clientX-st.x,dy=e.clientY-st.y;
+  if(!st.axis&&Math.hypot(dx,dy)>6){st.axis=(st.tr&&Math.abs(dx)>Math.abs(dy))?'x':'y';st.moved=true;if(st.tr)st.tr.style.scrollSnapType='none';document.body.style.userSelect='none';}
+  if(st.axis==='y'){st.sc.scrollTop=st.top-dy;const t=performance.now();st.v=(e.clientY-st.ly)/Math.max(1,t-st.lt);st.ly=e.clientY;st.lt=t;}
+  else if(st.axis==='x'){st.tr.scrollLeft=st.left-dx;}
+ });
+ window.addEventListener('pointerup',e=>{if(!st)return;const s0=st;st=null;document.body.style.userSelect='';
+  if(s0.tr){s0.tr.style.scrollSnapType='';}
+  if(s0.axis==='x'){const dx=e.clientX-s0.x,w=s0.tr.clientWidth,n=s0.tr.children.length,c=Math.round(s0.left/w);s0.tr.scrollTo({left:Math.max(0,Math.min(n-1,c+(dx<-40?1:dx>40?-1:0)))*w,behavior:'smooth'});}
+  else if(s0.tr){const w=s0.tr.clientWidth;s0.tr.scrollTo({left:Math.round(s0.tr.scrollLeft/w)*w});}
+  if(s0.axis==='y'&&Math.abs(s0.v)>.2){let v=s0.v*16;const sc=s0.sc;(function f(){sc.scrollTop-=v;v*=.94;if(Math.abs(v)>.5)requestAnimationFrame(f)})();}
+  if(s0.moved){const kill=ev=>{ev.stopPropagation();ev.preventDefault();window.removeEventListener('click',kill,true)};window.addEventListener('click',kill,true);setTimeout(()=>window.removeEventListener('click',kill,true),50);}
+ });
+ document.addEventListener('dragstart',e=>e.preventDefault());
+})();
 </script>
 </body>
 </html>
