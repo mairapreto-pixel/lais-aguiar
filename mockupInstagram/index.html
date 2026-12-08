@@ -11,7 +11,7 @@ html,body{background:#1b1b1b;font-family:-apple-system,BlinkMacSystemFont,"Segoe
 .wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 12px;gap:14px}
 .note{font-size:12px;color:#9a9a9a;letter-spacing:.02em;text-align:center}
 .phone{width:390px;max-width:100%;height:844px;max-height:calc(100vh - 80px);background:#000;border-radius:46px;border:10px solid #0b0b0b;box-shadow:0 0 0 1px #333,0 30px 80px rgba(0,0,0,.6);overflow:hidden;position:relative}
-@media (max-width:430px){.wrap{padding:0}.phone{border:0;border-radius:0;height:100vh;max-height:none;width:100%}.note{display:none}}
+
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;background:#000}
 .view{position:absolute;inset:0;display:flex;flex-direction:column;background:#000;transition:transform .28s ease}
 #post{transform:translateX(100%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s}
@@ -42,7 +42,8 @@ html,body{background:#1b1b1b;font-family:-apple-system,BlinkMacSystemFont,"Segoe
 .hl{display:flex;gap:16px;padding:16px 16px 4px}
 .hl div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;width:64px}
 .hl i{display:block;width:64px;height:64px;border-radius:50%;border:1px solid #363636;padding:3px;background-clip:content-box}
-.tabs{display:flex;margin-top:12px;border-bottom:1px solid #262626}
+.tabs{display:flex;margin-top:12px;border-bottom:1px solid #262626;position:sticky;top:44px;z-index:4;background:#000}
+.top{position:sticky;top:0;z-index:5;background:#000}
 .tabs div{flex:1;height:44px;display:flex;align-items:center;justify-content:center;color:#8e8e8e}
 .tabs div.on{color:#f5f5f5;border-bottom:1px solid #f5f5f5;margin-bottom:-1px}
 .tabs svg{width:24px;height:24px}
@@ -96,6 +97,20 @@ html,body{background:#1b1b1b;font-family:-apple-system,BlinkMacSystemFont,"Segoe
 .snd svg{width:15px;height:15px}
 .cap .more{color:#a8a8a8;cursor:pointer}
 .pu .av0{width:32px;height:32px;border-radius:50%;background:#e8dccb;flex:none}
+@media (max-width:430px){
+.wrap{padding:0;display:block;min-height:0}.note{display:none}
+.phone{border:0;border-radius:0;height:auto;max-height:none;width:100%;overflow:visible;box-shadow:none}
+.screen,.view{position:static;transform:none!important;transition:none!important}
+.screen{display:block}
+#post{display:none;visibility:visible}.show-post #post{display:flex}.show-post #profile{display:none}
+.scroll{overflow:visible;flex:none;cursor:auto}
+.status{position:sticky;top:0;z-index:6;background:#000}
+.top{position:sticky;top:46px;z-index:5;background:#000}
+.tabs{top:91px}
+.ph{position:sticky;top:46px;z-index:5;background:#000!important;box-shadow:0 -2px 0 #000}
+.status{box-shadow:0 2px 0 #000}
+.nav{position:sticky;bottom:0;z-index:6}
+}
 </style>
 </head>
 <body>
@@ -206,7 +221,7 @@ POSTS.forEach(p=>{const d=document.createElement('div');d.className='t new';
 
 // feed de publicações
 const vids=[];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)e.target.pause()}),{root:feed,threshold:.4});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)e.target.pause()}),{threshold:.4});
 POSTS.forEach(p=>{const a=document.createElement('article');a.className='fp';a.id='p-'+p.k;
  const av=p.user?'<div class="av0"></div>':'<img src="img/avatar.jpg" alt="">';
  const loc=p.loc||(p.type==='reel'?'Áudio original':'');
@@ -237,8 +252,10 @@ function setupVid(a){const m=a.querySelector('.media'),v=m.querySelector('video'
  snd.onclick=e=>{e.stopPropagation();v.muted=!v.muted;snd.innerHTML=v.muted?MUTED:SOUND;};
  v.addEventListener('play',()=>m.classList.add('playing'));v.addEventListener('pause',()=>m.classList.remove('playing'));}
 
-function openPost(k){phone.classList.add('show-post');requestAnimationFrame(()=>{const el=document.getElementById('p-'+k);feed.scrollTop=el.offsetTop-feed.offsetTop;});}
-document.getElementById('back').onclick=()=>{vids.forEach(v=>v.pause());phone.classList.remove('show-post');};
+const MOB=()=>matchMedia('(max-width:430px)').matches;let profY=0;
+function openPost(k){profY=window.scrollY;phone.classList.add('show-post');requestAnimationFrame(()=>{const el=document.getElementById('p-'+k);
+ if(MOB()){window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-91);}else feed.scrollTop=el.offsetTop-feed.offsetTop;});}
+document.getElementById('back').onclick=()=>{vids.forEach(v=>v.pause());phone.classList.remove('show-post');if(MOB())requestAnimationFrame(()=>window.scrollTo(0,profY));};
 
 // arrastar com o mouse, como o dedo no celular: vertical rola a tela, horizontal passa o carrossel
 (function(){
